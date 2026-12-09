@@ -42,7 +42,7 @@ function go(html, focus = true) {
 /* ---------- Bloco institucional (texto aprovado; usado na intro e no resultado) ---------- */
 function aboutBlock() {
   const wa = String(CFG.WHATSAPP_NUMBER || "").replace(/\D/g, "");
-  const phone = wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener">(11) 93624-4354</a>` : "(11) 93624-4354";
+  const phone = wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener">(11) 96820-8000</a>` : "(11) 96820-8000";
   return `<section class="about" aria-label="Sobre a NexVita">
     <h2>O que a NexVita é — e o que não é</h2>
     <p><strong>O que é.</strong> A NexVita é gente no WhatsApp, no tom da sua clínica, trabalhando junto com a equipe e o sistema que você já tem. Começa por um diagnóstico, sem pacote pronto. A partir daí, assume a retaguarda — atendimento, agenda, financeiro e equipe — desenhada para a rotina do seu consultório.</p>
