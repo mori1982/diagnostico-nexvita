@@ -183,8 +183,22 @@ function waLink(r) {
   const L = state.lead || {}, msg = inv.whatsappMessage.replace("[NOME]", L.nome || "").replace("[CLINICA]", L.clinica || "").replace("[NOTA]", r.overall);
   return `https://wa.me/${String(CFG.WHATSAPP_NUMBER || "").replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`;
 }
+/** Link da agenda (tela final): base = CFG.AGENDA_DIAGNOSTICO_URL, sem path acrescentado.
+ *  Repassa SOMENTE utm_source, utm_campaign e utm_content (nesta ordem) lidos da query do quiz,
+ *  e só os que vierem preenchidos. Nenhum outro dado do lead vai para a agenda (nem utm_medium/gclid).
+ *  Base vazia = "" (o link não é renderizado). Valores percent-encoded com encodeURIComponent. */
+const AGENDA_UTMS = ["utm_source", "utm_campaign", "utm_content"];
+function agendaUrl(base, query) {
+  base = String(base == null ? "" : base).trim();
+  if (!base) return "";
+  const q = query instanceof URLSearchParams ? query : new URLSearchParams(query || "");
+  const parts = AGENDA_UTMS.map(k => [k, q.get(k)]).filter(([, v]) => v != null && v.trim() !== "")
+    .map(([k, v]) => k + "=" + encodeURIComponent(v));
+  return parts.length ? base + (base.includes("?") ? "&" : "?") + parts.join("&") : base;
+}
 function renderResult() {
   const r = state.result, inv = state.data.invite, C = 2 * Math.PI * 78;
+  const agenda = agendaUrl(CFG.AGENDA_DIAGNOSTICO_URL, params);
   const first = state.lead?.nome?.split(" ").filter(w => !/^dr\.?a?\.?$/i.test(w))[0] || "";
   go(`<section class="stack" style="--gap:24px">
     <div class="score-card">
@@ -197,6 +211,7 @@ function renderResult() {
       <span class="badge lv-${r.levelIndex}">${esc(r.level.label)}</span>
       <p style="margin-top:12px;color:var(--c-text-2)">${esc(r.level.description)}</p>
     </div>
+    ${agenda ? `<p class="agenda-link"><a id="r-agenda" href="${esc(agenda)}" target="_blank" rel="noopener">Agende seu diagnóstico gratuito de gestão</a></p>` : ""}
     <div class="hl">
       <div><small>Ponto forte</small><b>${esc(r.strongest.name)}</b><span class="num small">${r.strongest.score}/100</span></div>
       <div><small>Mais trava</small><b>${esc(r.weakest.name)}</b><span class="num small">${r.weakest.score}/100</span></div>
@@ -290,4 +305,4 @@ function runDemo(screen) {
 
 init().catch(e => { console.error(e); app.innerHTML = `<p class="alert">Não conseguimos carregar o diagnóstico. Atualize a página e tente de novo.</p>`; });
 
-if (typeof module !== "undefined" && module.exports) { module.exports = { normalizeBrPhone, isValidBrMobile, maskPhone }; }  // testes Node
+if (typeof module !== "undefined" && module.exports) { module.exports = { normalizeBrPhone, isValidBrMobile, maskPhone, agendaUrl }; }  // testes Node
