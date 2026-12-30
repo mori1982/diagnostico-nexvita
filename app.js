@@ -128,7 +128,7 @@ function renderContact() {
       <div class="field"><label for="clinica">Nome da clínica</label><input id="clinica" name="clinica" autocomplete="organization" placeholder="Clínica Vida" required maxlength="120"><p class="err">Informe o nome da clínica.</p></div>
       <div class="field"><label for="especialidade">Especialidade</label><input id="especialidade" name="especialidade" placeholder="Dermatologia" required maxlength="120"><p class="err">Informe a especialidade.</p></div>
       <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="website">Site</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      <label class="consent"><input type="checkbox" id="lgpd" required><span>Concordo que a NexVita use estes dados para enviar meu resultado e entrar em contato, conforme a <a href="https://www.nexvita.com/privacidade/" id="priv" target="_blank" rel="noopener">Política de Privacidade</a> (LGPD). Posso pedir a exclusão a qualquer momento.</span></label>
+      <label class="consent"><input type="checkbox" id="lgpd" required><span>Concordo que a NexVita use estes dados para entrar em contato sobre meu resultado e os serviços da NexVita, conforme a <a href="https://www.nexvita.com/privacidade/" id="priv" target="_blank" rel="noopener">Política de Privacidade</a> (LGPD). Posso pedir a exclusão a qualquer momento.</span></label>
       <div id="ferr" class="alert" hidden></div>
       <button class="btn btn-primary" id="send" type="submit">Ver meu resultado</button>
       <p class="lock">🔒 Seus dados não são vendidos e são tratados conforme a Política de Privacidade.</p>
