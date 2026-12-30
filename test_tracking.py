@@ -30,7 +30,7 @@ with sync_playwright() as p:
     for n,x in (("ACEITAR",A),("RECUSAR",R),("ACEITAR_sem_pixel",E)): print("==",n); print(json.dumps(x,ensure_ascii=False,indent=1)[:2500])
     assert A["before"]==[] and R["before"]==[] and R["after"]==[] and R["fbq"] is None
     assert "jZSiCK-4rrEdEPqOvapD" in A["dl"] and "generate_lead" not in A["dl"]
-    assert [q[:2] for q in A["fbq"]]==[["init","123456789"],["track","PageView"],["track","Lead"],["track","Contact"]]
+    assert [q[:2] for q in A["fbq"]]==[["set","autoConfig"],["init","123456789"],["track","PageView"],["track","Lead"],["track","Contact"]]
     assert E["fbq"] is None and not any("facebook" in u for u in E["after"])
     assert A["stored"]=="granted" and R["stored"]=="denied" and A["banner_again"]==0==R["banner_again"]
     assert A["payload_utm"]=={"utm_source":"google","utm_campaign":"diag","utm_medium":"cpc","utm_content":"v1"}
