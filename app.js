@@ -131,7 +131,7 @@ function renderContact() {
       <label class="consent"><input type="checkbox" id="lgpd" required><span>Concordo que a NexVita use estes dados para enviar meu resultado e entrar em contato, conforme a <a href="https://www.nexvita.com/privacidade/" id="priv" target="_blank" rel="noopener">Política de Privacidade</a> (LGPD). Posso pedir a exclusão a qualquer momento.</span></label>
       <div id="ferr" class="alert" hidden></div>
       <button class="btn btn-primary" id="send" type="submit">Ver meu resultado</button>
-      <p class="lock">🔒 Seus dados não são compartilhados.</p>
+      <p class="lock">🔒 Seus dados não são vendidos e são tratados conforme a Política de Privacidade.</p>
     </form>
   </section>`);
   const tel = $("#whatsapp");
