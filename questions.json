@@ -1,5 +1,5 @@
 {
-  "version": "v1-rascunho (Virginia, aguardando revisão do Mori)",
+  "version": "v1",
   "scoring": {
     "maxPerQuestion": 4,
     "insightThresholds": {

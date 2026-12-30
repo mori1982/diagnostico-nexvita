@@ -33,17 +33,31 @@
     },
     contact: function () { if (granted() && typeof fbq === "function") fbq("track", "Contact"); }
   };
-  var choice = null; try { choice = localStorage.getItem(KEY); } catch (e) {}
-  if (choice === "granted") { load(); return; }
-  if (choice === "denied") return;
   function banner() {
+    if (document.getElementById("cookie-banner")) return;
     var d = document.createElement("div"); d.id = "cookie-banner"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cookies");
-    d.innerHTML = '<p>Usamos cookies para medir nossas campanhas (Google Ads e Meta). Você escolhe. <a href="privacidade.html">Política de Privacidade</a></p>' +
+    d.innerHTML = '<p>Usamos cookies para medir nossas campanhas (Google Ads e Meta). Você escolhe. <a href="https://www.nexvita.com/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a></p>' +
       '<div class="cb-btns"><button type="button" class="btn cb-no" id="cb-no">Recusar</button><button type="button" class="btn btn-primary cb-ok" id="cb-ok">Aceitar</button></div>';
     document.body.appendChild(d);
     function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} d.remove(); if (v === "granted") load(); }
     d.querySelector("#cb-ok").onclick = function () { set("granted"); };
     d.querySelector("#cb-no").onclick = function () { set("denied"); };
   }
-  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", banner) : banner();
+  function bindCookiesLink() {
+    var link = document.getElementById("nv-cookies-link");
+    if (!link) return;
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      try { localStorage.removeItem(KEY); } catch (err) {}
+      if (loaded) { window.location.reload(); return; }
+      banner();
+    });
+  }
+  var choice = null; try { choice = localStorage.getItem(KEY); } catch (e) {}
+  if (choice === "granted") load();
+  function init() {
+    bindCookiesLink();
+    if (choice !== "granted" && choice !== "denied") banner();
+  }
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
 })();
